@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오호라 | 청포도 농장</title>
+<meta name="description" content="오호라 포도농장의 청포도 4종 — 청향, 청수, 로망스, 스위트드림을 소개합니다. 전화 문의로 직거래 및 구매 상담을 받고 있습니다.">
+<meta property="og:title" content="오호라 | 청포도 농장">
+<meta property="og:description" content="청향, 청수, 로망스, 스위트드림 — 오호라의 청포도를 만나보세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='55' r='16' fill='%239FCB3B'/%3E%3Ccircle cx='60' cy='55' r='16' fill='%234B7A22'/%3E%3Ccircle cx='47' cy='30' r='16' fill='%23F4C430'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<style>
+  :root{
+    --green: #9FCB3B;
+    --green-soft: #C7E191;
+    --green-deep: #4B7A22;
+    --green-dark: #22301A;
+    --yellow: #F4C430;
+    --yellow-soft: #FBE6A2;
+    --cream: #FBFBF3;
+    --bg-soft: #F1F6E4;
+    --white: #FFFFFF;
+    --ink: #23301C;
+    --ink-soft: #5B6B50;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --shadow: 0 24px 48px -28px rgba(34,48,24,.35);
+    --font: 'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+    --container: 1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,p{margin:0;}
+  .container{max-width:var(--container);margin:0 auto;padding:0 28px;}
+  section{padding:120px 0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.14em;
+    color:var(--green-deep);text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--yellow);display:inline-block;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:16px 30px;border-radius:100px;font-weight:700;font-size:16px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--green-dark);color:var(--white);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(34,48,24,.55);}
+  .btn-outline{border:2px solid var(--green-dark);color:var(--green-dark);}
+  .btn-outline:hover{background:var(--green-dark);color:var(--white);transform:translateY(-3px);}
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,251,243,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(34,48,24,.08);
+  }
+  .header-inner{
+    max-width:var(--container);margin:0 auto;padding:18px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{font-size:22px;font-weight:900;letter-spacing:-.02em;color:var(--green-dark);}
+  nav.nav{display:flex;gap:28px;font-size:15px;font-weight:600;color:var(--ink-soft);}
+  nav.nav a:hover{color:var(--green-deep);}
+  .phone-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--yellow);color:var(--green-dark);
+    padding:10px 20px;border-radius:100px;font-weight:800;font-size:14px;
+    transition:transform .2s ease;
+  }
+  .phone-btn:hover{transform:translateY(-2px);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:88px;padding-bottom:60px;overflow:hidden;}
+  .hero-inner{
+    max-width:var(--container);margin:0 auto;padding:0 28px;
+    display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;
+  }
+  .hero-text h1{
+    font-size:clamp(40px,6vw,68px);font-weight:900;letter-spacing:-.03em;
+    color:var(--green-dark);line-height:1.08;
+  }
+  .hero-text h1 span{
+    display:block;color:var(--green-deep);font-size:.5em;font-weight:700;
+    margin-top:14px;letter-spacing:-.01em;
+  }
+  .tagline{
+    margin-top:26px;font-size:18px;color:var(--ink-soft);max-width:440px;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .hero-visual{position:relative;}
+
+  /* grape cluster svg animation */
+  .grape{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.8,.2,1) both;}
+  .leaf-group{transform-box:fill-box;transform-origin:center;animation:sway 5s ease-in-out infinite;}
+  @keyframes pop{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+  @keyframes sway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+  @media (prefers-reduced-motion:reduce){
+    .grape,.leaf-group{animation:none;opacity:1;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Varieties ---------- */
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;color:var(--green-dark);letter-spacing:-.02em;}
+  .varieties{background:var(--bg-soft);}
+  .variety-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .variety-card{
+    background:var(--white);border-radius:var(--radius-md);padding:32px 26px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .variety-card:hover{transform:translateY(-6px);}
+  .variety-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:var(--bar-color,var(--green));
+  }
+  .variety-card:nth-child(1){--bar-color:var(--green);}
+  .variety-card:nth-child(2){--bar-color:var(--yellow);}
+  .variety-card:nth-child(3){--bar-color:var(--green-deep);}
+  .variety-card:nth-child(4){--bar-color:var(--yellow);}
+  .grape-icon{width:52px;height:52px;margin-bottom:18px;}
+  .variety-card h3{font-size:21px;font-weight:800;color:var(--green-dark);}
+  .price{margin-top:6px;font-size:15px;font-weight:700;color:var(--green-deep);}
+  .desc{margin-top:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.65;}
+  .placeholder{color:#A7A08A;font-style:normal;}
+
+  /* ---------- Story ---------- */
+  .story-grid{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;
+  }
+  .story-visual{
+    aspect-ratio:4/3;border-radius:var(--radius-lg);
+    background:linear-gradient(135deg,var(--green-soft),var(--yellow-soft));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .story-visual span{font-size:14px;font-weight:700;color:var(--green-dark);opacity:.65;}
+  .story-text p{font-size:16px;color:var(--ink-soft);margin-top:18px;}
+  .story-text p:first-of-type{margin-top:0;}
+
+  /* ---------- Order steps ---------- */
+  .order{background:var(--green-dark);color:var(--cream);}
+  .order .section-head h2{color:var(--white);}
+  .order .eyebrow{color:var(--yellow);}
+  .order .eyebrow::before{background:var(--green-soft);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;}
+  .step{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:var(--radius-md);padding:30px 26px;
+  }
+  .step .num{
+    font-size:14px;font-weight:800;color:var(--yellow);letter-spacing:.05em;
+  }
+  .step h3{margin-top:14px;font-size:19px;font-weight:800;}
+  .step p{margin-top:10px;font-size:14px;color:#D9E4C6;}
+
+  /* ---------- Location ---------- */
+  .location-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+  }
+  .address-box{
+    background:var(--white);border-radius:var(--radius-md);padding:34px;box-shadow:var(--shadow);
+  }
+  .address-box h3{font-size:20px;font-weight:800;color:var(--green-dark);}
+  .address-box p{margin-top:14px;font-size:15px;color:var(--ink-soft);}
+  .map-link{
+    margin-top:22px;display:inline-flex;align-items:center;gap:6px;
+    font-weight:700;color:var(--green-deep);border-bottom:2px solid var(--yellow);padding-bottom:2px;
+  }
+  .map-visual{
+    aspect-ratio:1/1;border-radius:var(--radius-lg);
+    background:
+      repeating-linear-gradient(45deg, var(--bg-soft) 0 14px, var(--white) 14px 28px);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  }
+  .map-visual span{font-size:13px;font-weight:700;color:var(--green-deep);background:var(--white);padding:8px 16px;border-radius:100px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--cream);border-top:1px solid rgba(34,48,24,.1);
+    padding:56px 0 40px;
+  }
+  .footer-inner{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;
+    align-items:flex-start;
+  }
+  .footer-logo{font-size:20px;font-weight:900;color:var(--green-dark);}
+  .footer-info{margin-top:10px;font-size:14px;color:var(--ink-soft);}
+  .footer-cta{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    background:var(--green-dark);color:var(--white);padding:12px 22px;
+    border-radius:100px;font-weight:700;font-size:14px;
+  }
+  .copyright{margin-top:40px;font-size:12.5px;color:#A7A08A;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    section{padding:88px 0;}
+    .hero-inner{grid-template-columns:1fr;gap:52px;text-align:center;}
+    .hero-cta{justify-content:center;}
+    .tagline{margin-left:auto;margin-right:auto;}
+    .hero-visual{max-width:340px;margin:0 auto;}
+    .variety-grid{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .location-grid{grid-template-columns:1fr;}
+    nav.nav{display:none;}
+  }
+  @media (max-width:520px){
+    .variety-grid{grid-template-columns:1fr;}
+    .header-inner{padding:14px 20px;}
+    .container{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top">오호라</a>
+    <nav class="nav">
+      <a href="#varieties">품종</a>
+      <a href="#story">농장 이야기</a>
+      <a href="#order">구매 안내</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a class="phone-btn" href="tel:01000000000">📞 010-0000-0000</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">청포도 농장</p>
+      <h1>오호라<span>알알이 여문 청포도</span></h1>
+      <p class="tagline">볕 좋은 날과 서늘한 밤이 빚어낸 상큼한 청포도, <span class="placeholder">[한 줄 슬로건을 입력해주세요]</span></p>
+      <div class="hero-cta">
+        <a href="#varieties" class="btn btn-primary">품종 보러가기</a>
+        <a href="tel:01000000000" class="btn btn-outline">전화로 문의하기</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 380 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F4C430"/>
+            <stop offset="100%" stop-color="#9FCB3B"/>
+          </linearGradient>
+          <linearGradient id="gradB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9FCB3B"/>
+            <stop offset="100%" stop-color="#4B7A22"/>
+          </linearGradient>
+        </defs>
+
+        <g class="leaf-group">
+          <path d="M190 34 C148 34 116 70 118 98 C120 122 142 132 168 128 C164 146 174 160 190 162 C206 160 216 146 212 128 C238 132 260 122 262 98 C264 70 232 34 190 34 Z" fill="#4B7A22"/>
+          <path d="M190 44 L190 122" stroke="#22301A" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+          <line x1="190" y1="118" x2="190" y2="140" stroke="#4B7A22" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <g>
+          <circle class="grape" style="animation-delay:.02s" cx="136" cy="150" r="27" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.06s" cx="190" cy="146" r="27" fill="url(#gradB)"/>
+          <circle class="grape" style="animation-delay:.10s" cx="244" cy="150" r="27" fill="url(#gradA)"/>
+
+          <circle class="grape" style="animation-delay:.14s" cx="109" cy="198" r="27" fill="url(#gradB)"/>
+          <circle class="grape" style="animation-delay:.18s" cx="163" cy="196" r="27" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.22s" cx="217" cy="196" r="27" fill="url(#gradB)"/>
+          <circle class="grape" style="animation-delay:.26s" cx="271" cy="198" r="27" fill="url(#gradA)"/>
+
+          <circle class="grape" style="animation-delay:.30s" cx="109" cy="248" r="27" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.34s" cx="163" cy="246" r="27" fill="url(#gradB)"/>
+          <circle class="grape" style="animation-delay:.38s" cx="217" cy="246" r="27" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.42s" cx="271" cy="248" r="27" fill="url(#gradB)"/>
+
+          <circle class="grape" style="animation-delay:.46s" cx="136" cy="296" r="27" fill="url(#gradB)"/>
+          <circle class="grape" style="animation-delay:.50s" cx="190" cy="294" r="27" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.54s" cx="244" cy="296" r="27" fill="url(#gradB)"/>
+
+          <circle class="grape" style="animation-delay:.58s" cx="163" cy="342" r="26" fill="url(#gradA)"/>
+          <circle class="grape" style="animation-delay:.62s" cx="217" cy="342" r="26" fill="url(#gradB)"/>
+
+          <circle class="grape" style="animation-delay:.66s" cx="190" cy="386" r="24" fill="url(#gradA)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="varieties" id="varieties">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">우리 포도</p>
+      <h2>오호라의 청포도 4종</h2>
+    </div>
+    <div class="variety-grid">
+      <div class="variety-card reveal">
+        <svg class="grape-icon" viewBox="0 0 60 60"><circle cx="20" cy="24" r="11" fill="#9FCB3B"/><circle cx="38" cy="24" r="11" fill="#4B7A22"/><circle cx="29" cy="40" r="11" fill="#9FCB3B"/></svg>
+        <h3>청향</h3>
+        <p class="price placeholder">[가격을 입력해주세요]</p>
+        <p class="desc placeholder">[품종 소개를 입력해주세요 — 당도, 식감, 수확 시기 등]</p>
+      </div>
+      <div class="variety-card reveal">
+        <svg class="grape-icon" viewBox="0 0 60 60"><circle cx="20" cy="24" r="11" fill="#F4C430"/><circle cx="38" cy="24" r="11" fill="#9FCB3B"/><circle cx="29" cy="40" r="11" fill="#F4C430"/></svg>
+        <h3>청수</h3>
+        <p class="price placeholder">[가격을 입력해주세요]</p>
+        <p class="desc placeholder">[품종 소개를 입력해주세요 — 당도, 식감, 수확 시기 등]</p>
+      </div>
+      <div class="variety-card reveal">
+        <svg class="grape-icon" viewBox="0 0 60 60"><circle cx="20" cy="24" r="11" fill="#4B7A22"/><circle cx="38" cy="24" r="11" fill="#9FCB3B"/><circle cx="29" cy="40" r="11" fill="#4B7A22"/></svg>
+        <h3>로망스</h3>
+        <p class="price placeholder">[가격을 입력해주세요]</p>
+        <p class="desc placeholder">[품종 소개를 입력해주세요 — 당도, 식감, 수확 시기 등]</p>
+      </div>
+      <div class="variety-card reveal">
+        <svg class="grape-icon" viewBox="0 0 60 60"><circle cx="20" cy="24" r="11" fill="#9FCB3B"/><circle cx="38" cy="24" r="11" fill="#F4C430"/><circle cx="29" cy="40" r="11" fill="#9FCB3B"/></svg>
+        <h3>스위트드림</h3>
+        <p class="price placeholder">[가격을 입력해주세요]</p>
+        <p class="desc placeholder">[품종 소개를 입력해주세요 — 당도, 식감, 수확 시기 등]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual reveal">
+        <span class="placeholder">[농장 사진을 넣어주세요]</span>
+      </div>
+      <div class="story-text reveal">
+        <p class="eyebrow">농장 이야기</p>
+        <h2 style="font-size:clamp(26px,3.4vw,36px);font-weight:900;color:var(--green-dark);margin-bottom:8px;">오호라가 포도를 키우는 방식</h2>
+        <p class="placeholder">[농장 소개/스토리를 입력해주세요 — 언제부터 포도를 키우기 시작했는지, 어떤 마음으로 키우는지, 오호라만의 특징 등을 자유롭게 적어주세요.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">구매 안내</p>
+      <h2>이렇게 구매할 수 있어요</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <p class="num">STEP 1</p>
+        <h3>전화로 문의하기</h3>
+        <p>원하는 품종과 수량을 전화로 편하게 문의해주세요.</p>
+      </div>
+      <div class="step reveal">
+        <p class="num">STEP 2</p>
+        <h3>수령 방법 확정</h3>
+        <p>직거래 또는 택배 수령 중 편하신 방법으로 안내해드립니다.</p>
+      </div>
+      <div class="step reveal">
+        <p class="num">STEP 3</p>
+        <h3>신선하게 받아보기</h3>
+        <p>수확 시기에 맞춰 가장 신선한 상태로 보내드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="address-box reveal">
+        <p class="eyebrow">오시는 길</p>
+        <h3>오호라 포도농장</h3>
+        <p class="placeholder">[주소를 입력해주세요]</p>
+        <p class="placeholder">[찾아오시는 방법이나 주차 안내가 있다면 적어주세요]</p>
+        <a href="#" class="map-link">지도에서 보기 →</a>
+      </div>
+      <div class="map-visual reveal">
+        <span class="placeholder">[지도 링크로 교체 예정]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-logo">오호라</p>
+      <p class="footer-info placeholder">[주소를 입력해주세요] · 010-0000-0000</p>
+      <a href="tel:01000000000" class="footer-cta">📞 전화 문의하기</a>
+    </div>
+  </div>
+  <div class="container">
+    <p class="copyright">© 2026 오호라. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduced || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { observer.observe(el); });
+  });
+</script>
+
+</body>
+</html>
